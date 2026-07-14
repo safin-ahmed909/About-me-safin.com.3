@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <header class="admin-header">
+    <h1>Admin Panel</h1>
+    <a href="../index.html" class="admin-header__back">← View site</a>
+  </header>
+
+  <main class="admin-main">
+    <form id="admin-form" class="admin-form">
+
+      <!-- Profile photo -->
+      <section class="admin-card">
+        <h2>Profile photo</h2>
+        <div class="admin-card__row">
+          <img id="preview-photo" class="preview-photo" src="../assets/images/profile.jpg" alt="Current profile photo" />
+          <div class="admin-field">
+            <label for="input-photo">Upload a new photo</label>
+            <input type="file" id="input-photo" accept="image/*" />
+            <p class="admin-hint">JPG or PNG. Replaces the current photo instantly on save.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Background video -->
+      <section class="admin-card">
+        <h2>Background video</h2>
+        <div class="admin-field">
+          <label for="input-video">Upload a new video</label>
+          <input type="file" id="input-video" accept="video/*" />
+          <p class="admin-hint">MP4 recommended. Large videos may be slow to save in the browser — a video URL (below) works better for long clips.</p>
+        </div>
+        <div class="admin-field">
+          <label for="input-video-url">…or use a video URL / relative path instead</label>
+          <input type="text" id="input-video-url" placeholder="assets/videos/bg.mp4 or https://…" />
+        </div>
+      </section>
+
+      <!-- Name & About -->
+      <section class="admin-card">
+        <h2>Profile details</h2>
+        <div class="admin-field">
+          <label for="input-name">Name</label>
+          <input type="text" id="input-name" placeholder="Your Name" />
+        </div>
+        <div class="admin-field">
+          <label for="input-about">About me</label>
+          <textarea id="input-about" rows="4" placeholder="Write a short line about who you are and what you do."></textarea>
+        </div>
+      </section>
+
+      <!-- Social links -->
+      <section class="admin-card">
+        <h2>Social media links</h2>
+        <p class="admin-hint">Leave a field empty to automatically hide that button on the site.</p>
+
+        <div class="admin-field">
+          <label for="input-youtube">YouTube</label>
+          <input type="url" id="input-youtube" placeholder="https://youtube.com/@yourname" />
+        </div>
+        <div class="admin-field">
+          <label for="input-facebook">Facebook</label>
+          <input type="url" id="input-facebook" placeholder="https://facebook.com/yourname" />
+        </div>
+        <div class="admin-field">
+          <label for="input-tiktok">TikTok</label>
+          <input type="url" id="input-tiktok" placeholder="https://tiktok.com/@yourname" />
+        </div>
+        <div class="admin-field">
+          <label for="input-instagram">Instagram</label>
+          <input type="url" id="input-instagram" placeholder="https://instagram.com/yourname" />
+        </div>
+      </section>
+
+      <div class="admin-actions">
+        <button type="button" id="btn-reset" class="btn btn--ghost">Reset to defaults</button>
+        <button type="submit" class="btn btn--primary">Save changes</button>
+      </div>
+
+      <p id="save-status" class="save-status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
